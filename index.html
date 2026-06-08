@@ -5,18 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Caixa de Curiosidades | Michael</title>
     
-    <!-- Importando a Fonte Inter do Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Importando os Ícones do Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* =========================================
-           1. VARIÁVEIS DE DESIGN
-           ========================================= */
         :root {
             --bg-color: #121212;
             --surface-color: #1E1E1E;
@@ -28,9 +22,6 @@
             --transition-smooth: all 0.3s ease;
         }
 
-        /* =========================================
-           2. RESET E ESTILOS GERAIS
-           ========================================= */
         * {
             margin: 0;
             padding: 0;
@@ -50,9 +41,17 @@
             margin: 0 auto;
         }
 
-        /* =========================================
-           3. CABEÇALHO, TÍTULOS E REDES SOCIAIS
-           ========================================= */
+        /* --- NOVO: Estilo da Foto de Perfil --- */
+        .foto-perfil {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%; /* Transforma a imagem quadrada em um círculo perfeito */
+            border: 3px solid var(--accent-color); /* Borda ciano ao redor da foto */
+            margin-bottom: 20px;
+            object-fit: cover; /* Garante que a foto não fique esticada */
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.2);
+        }
+
         header {
             margin-bottom: 60px;
             text-align: center;
@@ -100,9 +99,32 @@
             padding-left: 15px;
         }
 
-        /* =========================================
-           4. GRID E CARTÕES DE PROJETO
-           ========================================= */
+        /* --- NOVO: Estilos das Tags de Habilidades --- */
+        .tags-habilidades {
+            display: flex;
+            flex-wrap: wrap; /* Permite que as tags pulem para a linha de baixo se faltar espaço */
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+
+        .tag {
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Espaço entre o ícone e o texto da tag */
+            transition: var(--transition-smooth);
+        }
+
+        .tag:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
         .grid-projetos {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -182,24 +204,44 @@
             text-align: center;
             padding: 20px;
         }
+
+        /* --- NOVO: Estilo do Rodapé --- */
+        footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- CABEÇALHO ATUALIZADO -->
+        
         <header>
+            <img src="https://github.com/Michaelsouza13.png" alt="Foto de perfil do Michael" class="foto-perfil">
+            
             <h1>Michael 💻</h1>
             <p class="apresentacao">"Olá, sou o Michael. Movido pela curiosidade, criei este espaço para compartilhar minhas descobertas. Bem-vindo à minha caixa de curiosidades!"</p>
             
             <div class="redes-sociais">
-                <!-- Links inseridos com correção de digitação -->
                 <a href="https://www.instagram.com/maikel_slz?igsh=azJoaTF1dnpoMXA1" target="_blank" title="Meu Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="https://www.linkedin.com/in/michael-santos-422a94205?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" title="Meu LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </header>
 
-        <!-- SEÇÃO MANUAL PARA PROJETOS PRIVADOS -->
+        <h2>Habilidades & Tecnologias</h2>
+        <div class="tags-habilidades">
+            <span class="tag"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+            <span class="tag"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="tag"><i class="fab fa-git-alt"></i> Git & GitHub</span>
+            <span class="tag"><i class="fas fa-database"></i> Banco de Dados</span>
+            <span class="tag"><i class="fas fa-laptop-code"></i> Lógica de Programação</span>
+        </div>
+
         <h2>Projetos de Destaque</h2>
         <div class="grid-projetos">
             <div class="cartao-projeto">
@@ -214,16 +256,18 @@
             </div>
         </div>
 
-        <!-- SEÇÃO AUTOMÁTICA PARA PROJETOS PÚBLICOS -->
         <h2>Repositórios no GitHub</h2>
         <div id="lista-repositorios" class="grid-projetos">
             <p id="loading-msg">Buscando projetos no GitHub...</p>
         </div>
+
+        <footer>
+            <p>&copy; 2026 Michael. Feito com curiosidade e código.</p>
+        </footer>
+
     </div>
 
-    <!-- SCRIPT PARA PUXAR OS DADOS (JavaScript) -->
     <script>
-        // === USUÁRIO GITHUB INSERIDO AUTOMATICAMENTE ===
         const usuarioGitHub = 'Michaelsouza13'; 
         const urlAPI = `https://api.github.com/users/${usuarioGitHub}/repos?sort=updated`;
 
