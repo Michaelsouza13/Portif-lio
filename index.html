@@ -8,9 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
+        /* =========================================
+           1. VARIÁVEIS DE DESIGN
+           ========================================= */
         :root {
             --bg-color: #121212;
             --surface-color: #1E1E1E;
@@ -22,6 +26,9 @@
             --transition-smooth: all 0.3s ease;
         }
 
+        /* =========================================
+           2. RESET E ESTILOS GERAIS
+           ========================================= */
         * {
             margin: 0;
             padding: 0;
@@ -41,14 +48,13 @@
             margin: 0 auto;
         }
 
-        /* --- NOVO: Estilo da Foto de Perfil --- */
         .foto-perfil {
             width: 130px;
             height: 130px;
-            border-radius: 50%; /* Transforma a imagem quadrada em um círculo perfeito */
-            border: 3px solid var(--accent-color); /* Borda ciano ao redor da foto */
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
             margin-bottom: 20px;
-            object-fit: cover; /* Garante que a foto não fique esticada */
+            object-fit: cover;
             box-shadow: 0 4px 15px rgba(0, 188, 212, 0.2);
         }
 
@@ -99,10 +105,9 @@
             padding-left: 15px;
         }
 
-        /* --- NOVO: Estilos das Tags de Habilidades --- */
         .tags-habilidades {
             display: flex;
-            flex-wrap: wrap; /* Permite que as tags pulem para a linha de baixo se faltar espaço */
+            flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 50px;
         }
@@ -116,7 +121,7 @@
             border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
-            gap: 8px; /* Espaço entre o ícone e o texto da tag */
+            gap: 8px;
             transition: var(--transition-smooth);
         }
 
@@ -125,6 +130,9 @@
             color: var(--accent-color);
         }
 
+        /* =========================================
+           3. GRID E CARTÕES DE PROJETO
+           ========================================= */
         .grid-projetos {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -205,7 +213,41 @@
             padding: 20px;
         }
 
-        /* --- NOVO: Estilo do Rodapé --- */
+        /* =========================================
+           4. NOVO: ESTILOS DAS FERRAMENTAS
+           ========================================= */
+        .cartao-ferramenta {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            text-decoration: none; /* Remove o sublinhado padrão de links */
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .cartao-ferramenta:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.05);
+        }
+
+        /* Ícone destacado dentro do cartão da ferramenta */
+        .cartao-ferramenta i {
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            width: 30px;
+            text-align: center;
+        }
+
+        .cartao-ferramenta h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
         footer {
             margin-top: 60px;
             padding-top: 30px;
@@ -222,7 +264,6 @@
         
         <header>
             <img src="https://github.com/Michaelsouza13.png" alt="Foto de perfil do Michael" class="foto-perfil">
-            
             <h1>Michael 💻</h1>
             <p class="apresentacao">"Olá, sou o Michael. Movido pela curiosidade, criei este espaço para compartilhar minhas descobertas. Bem-vindo à minha caixa de curiosidades!"</p>
             
@@ -251,7 +292,7 @@
             </div>
             <div class="cartao-projeto">
                 <h3>API de E-commerce</h3>
-                <p>Backend performático construído em Node.js e banco NoSQL, lidando com milhares de requisições simultâneas.</p>
+                <p>Backend performático construído in Node.js e banco NoSQL, lidando com milhares de requisições simultâneas.</p>
                 <span class="link-projeto">Projeto Privado</span>
             </div>
         </div>
@@ -259,6 +300,41 @@
         <h2>Repositórios no GitHub</h2>
         <div id="lista-repositorios" class="grid-projetos">
             <p id="loading-msg">Buscando projetos no GitHub...</p>
+        </div>
+
+        <h2>Ferramentas do Dia a Dia</h2>
+        <div class="grid-projetos">
+            
+            <a href="https://aistudio.google.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-robot"></i>
+                <h3>Google AI Studio</h3>
+            </a>
+
+            <a href="https://xkcd.com/353/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-user-astronaut"></i>
+                <h3>Antigravity</h3>
+            </a>
+
+            <a href="https://firebase.google.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-fire"></i>
+                <h3>Firebase</h3>
+            </a>
+
+            <a href="https://supabase.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-bolt"></i>
+                <h3>Supabase</h3>
+            </a>
+
+            <a href="https://www.netlify.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-cloud"></i>
+                <h3>Netlify</h3>
+            </a>
+
+            <a href="https://codepen.io/" target="_blank" class="cartao-ferramenta">
+                <i class="fab fa-codepen"></i>
+                <h3>CodePen</h3>
+            </a>
+
         </div>
 
         <footer>
