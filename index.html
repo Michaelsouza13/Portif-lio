@@ -3,28 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portifólio</title>
+    <title>Meu Portfólio de Projetos</title>
     
     <style>
         body {
             font-family: Arial, sans-serif;
             background-color: #f4f4f9;
-            text-align: center;
-            padding: 50px;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
         }
-        h1 {
+        h1, h2 {
             color: #333366;
         }
-        p {
-            color: #666;
+        /* Estilo para os "cartões" de projeto */
+        .cartao-projeto {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .cartao-projeto a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
             font-size: 18px;
         }
     </style>
 </head>
 <body>
 
-    <h1>Olá, Mundo! 🌍</h1>
-    <p>Este é o meu primeiro site hospedado no GitHub Pages. Foi muito fácil!</p>
+    <h1>Meu Portfólio de Programação 💻</h1>
+    <p>Bem-vindo! Aqui estão os projetos em que venho trabalhando.</p>
+
+    <h2>Projetos em Destaque (Privados)</h2>
+    <div class="cartao-projeto">
+        <h3>Sistema de Gestão (Exemplo Privado)</h3>
+        <p>Este é um projeto privado onde desenvolvi um sistema de gestão usando HTML, CSS e Banco de Dados. O código é fechado, mas o aprendizado foi enorme!</p>
+    </div>
+
+    <h2>Meus Repositórios Públicos do GitHub</h2>
+    <div id="lista-repositorios">
+        <p>Buscando projetos no GitHub...</p>
+    </div>
+
+    <script>
+        // 1. Define qual usuário vamos buscar (MUDE PARA O SEU USUÁRIO)
+        const usuarioGitHub = 'Michaelsouza13'; 
+        
+        // 2. Define o endereço da API do GitHub
+        const urlAPI = `https://api.github.com/users/${usuarioGitHub}/repos`;
+
+        // 3. Pede os dados para o GitHub
+        fetch(urlAPI)
+            .then(resposta => resposta.json()) // Transforma a resposta em um formato legível (JSON)
+            .then(dados => {
+                // 4. Encontra a área onde vamos colocar os projetos
+                const areaProjetos = document.getElementById('lista-repositorios');
+                areaProjetos.innerHTML = ''; // Limpa a mensagem de "Buscando..."
+
+                // 5. Passa por cada projeto recebido e cria um cartãozinho visual
+                dados.forEach(projeto => {
+                    const cartao = document.createElement('div');
+                    cartao.className = 'cartao-projeto';
+                    
+                    // Preenche o cartão com o link, nome e descrição do projeto
+                    cartao.innerHTML = `
+                        <a href="${projeto.html_url}" target="_blank">${projeto.name}</a>
+                        <p>${projeto.description || 'Este projeto ainda não tem descrição.'}</p>
+                    `;
+                    
+                    // Adiciona o cartão na página
+                    areaProjetos.appendChild(cartao);
+                });
+            })
+            .catch(erro => {
+                // Se algo der errado, mostra uma mensagem de erro
+                document.getElementById('lista-repositorios').innerHTML = '<p>Erro ao carregar os projetos públicos.</p>';
+            });
+    </script>
 
 </body>
 </html>
