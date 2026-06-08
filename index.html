@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
+        /* 1. VARIÁVEIS DE DESIGN */
         :root {
             --bg-color: #121212;
             --surface-color: #1E1E1E;
@@ -22,6 +23,7 @@
             --transition-smooth: all 0.3s ease;
         }
 
+        /* 2. RESET E ESTILOS GERAIS */
         * {
             margin: 0;
             padding: 0;
@@ -34,6 +36,7 @@
             color: var(--text-primary);
             line-height: 1.6;
             padding: 40px 20px;
+            scroll-behavior: smooth; /* Faz a rolagem ser suave nativamente */
         }
 
         .container {
@@ -98,6 +101,15 @@
             padding-left: 15px;
         }
 
+        /* Novo estilo para os subtítulos das categorias de ferramentas */
+        .subtitulo-ferramenta {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin: 35px 0 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
         .tags-habilidades {
             display: flex;
             flex-wrap: wrap;
@@ -123,6 +135,7 @@
             color: var(--accent-color);
         }
 
+        /* 3. GRID E CARTÕES */
         .grid-projetos {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -234,13 +247,37 @@
             font-weight: 600;
         }
 
+        /* 4. ESTILO DO BOTÃO VOLTAR AO TOPO */
+        #btnTopo {
+            display: none; /* Escondido por padrão */
+            position: fixed; /* Fica fixo na tela mesmo rolando */
+            bottom: 30px; /* Distância da parte de baixo */
+            right: 30px; /* Distância da direita */
+            z-index: 99; /* Garante que fique por cima de outros elementos */
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border: none;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 50%; /* Deixa redondo */
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        #btnTopo:hover {
+            background-color: #008ba3; /* Escurece um pouco ao passar o mouse */
+            transform: translateY(-3px);
+        }
+
         footer {
             margin-top: 60px;
             padding-top: 30px;
-            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
             text-align: center;
             color: var(--text-secondary);
             font-size: 0.9rem;
+            padding-bottom: 30px;
         }
     </style>
 </head>
@@ -288,69 +325,70 @@
             <p id="loading-msg">Buscando projetos no GitHub...</p>
         </div>
 
+        <!-- Seção de Ferramentas Categorizada -->
         <h2>Ferramentas do Dia a Dia</h2>
+        
+        <!-- Categoria 1 -->
+        <h3 class="subtitulo-ferramenta">Desenvolvimento & IA</h3>
         <div class="grid-projetos">
-            
-            <a href="https://aistudio.google.com/" target="_blank" class="cartao-ferramenta">
-                <i class="fas fa-robot"></i>
-                <h3>Google AI Studio</h3>
-            </a>
-
-            <a href="https://antigravity.google/?referrer=AISTUDIO" target="_blank" class="cartao-ferramenta">
-                <i class="fas fa-rocket"></i>
-                <h3>Antigravity</h3>
-            </a>
-
-            <a href="https://firebase.google.com/" target="_blank" class="cartao-ferramenta">
-                <i class="fas fa-fire"></i>
-                <h3>Firebase</h3>
-            </a>
-
-            <a href="https://supabase.com/" target="_blank" class="cartao-ferramenta">
-                <i class="fas fa-bolt"></i>
-                <h3>Supabase</h3>
-            </a>
-
-            <a href="https://www.netlify.com/" target="_blank" class="cartao-ferramenta">
-                <i class="fas fa-cloud"></i>
-                <h3>Netlify</h3>
-            </a>
-
-            <a href="https://codepen.io/" target="_blank" class="cartao-ferramenta">
-                <i class="fab fa-codepen"></i>
-                <h3>CodePen</h3>
-            </a>
-
             <a href="https://code.visualstudio.com/" target="_blank" class="cartao-ferramenta">
                 <i class="fas fa-code"></i>
                 <h3>VS Code</h3>
             </a>
-
-            <a href="https://cloud.google.com/" target="_blank" class="cartao-ferramenta">
-                <i class="fab fa-google"></i>
-                <h3>Google Cloud</h3>
-            </a>
-
-            <a href="https://www.figma.com/" target="_blank" class="cartao-ferramenta">
-                <i class="fab fa-figma"></i>
-                <h3>Figma</h3>
-            </a>
-
             <a href="https://www.cursor.com/" target="_blank" class="cartao-ferramenta">
                 <i class="fas fa-wand-magic-sparkles"></i>
                 <h3>Cursor AI</h3>
             </a>
+            <a href="https://aistudio.google.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-robot"></i>
+                <h3>Google AI Studio</h3>
+            </a>
+            <a href="https://antigravity.google/?referrer=AISTUDIO" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-rocket"></i>
+                <h3>Antigravity</h3>
+            </a>
+        </div>
 
+        <!-- Categoria 2 -->
+        <h3 class="subtitulo-ferramenta">Nuvem & Banco de Dados</h3>
+        <div class="grid-projetos">
+            <a href="https://cloud.google.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fab fa-google"></i>
+                <h3>Google Cloud</h3>
+            </a>
+            <a href="https://firebase.google.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-fire"></i>
+                <h3>Firebase</h3>
+            </a>
+            <a href="https://supabase.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-bolt"></i>
+                <h3>Supabase</h3>
+            </a>
             <a href="https://vercel.com/" target="_blank" class="cartao-ferramenta">
                 <i class="fas fa-caret-up"></i>
                 <h3>Vercel</h3>
             </a>
-
+            <a href="https://www.netlify.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fas fa-cloud"></i>
+                <h3>Netlify</h3>
+            </a>
             <a href="https://www.postman.com/" target="_blank" class="cartao-ferramenta">
                 <i class="fas fa-network-wired"></i>
                 <h3>Postman</h3>
             </a>
+        </div>
 
+        <!-- Categoria 3 -->
+        <h3 class="subtitulo-ferramenta">Design & Utilidades</h3>
+        <div class="grid-projetos">
+            <a href="https://www.figma.com/" target="_blank" class="cartao-ferramenta">
+                <i class="fab fa-figma"></i>
+                <h3>Figma</h3>
+            </a>
+            <a href="https://codepen.io/" target="_blank" class="cartao-ferramenta">
+                <i class="fab fa-codepen"></i>
+                <h3>CodePen</h3>
+            </a>
         </div>
 
         <footer>
@@ -359,7 +397,11 @@
 
     </div>
 
+    <!-- Estrutura HTML do botão de Voltar ao Topo -->
+    <button id="btnTopo" title="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+
     <script>
+        // --- 1. LÓGICA DO GITHUB API ---
         const usuarioGitHub = 'Michaelsouza13'; 
         const urlAPI = `https://api.github.com/users/${usuarioGitHub}/repos?sort=updated`;
 
@@ -390,8 +432,30 @@
             })
             .catch(erro => {
                 console.error(erro);
-                document.getElementById('lista-repositorios').innerHTML = '<p id="loading-msg">Erro ao carregar os projetos públicos.</p>';
+                document.getElementById('lista-repositorios').innerHTML = '<p id="loading-msg">Erro ao carregar os projetos.</p>';
             });
+
+        // --- 2. LÓGICA DO BOTÃO VOLTAR AO TOPO ---
+        const btnTopo = document.getElementById("btnTopo");
+
+        // Função que verifica toda vez que o usuário rola a página
+        window.onscroll = function() {
+            // Se rolar mais de 300 pixels para baixo, mostra o botão
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnTopo.style.display = "block";
+            } else {
+                btnTopo.style.display = "none"; // Senão, esconde
+            }
+        };
+
+        // Função que é ativada quando o usuário clica no botão
+        btnTopo.addEventListener('click', function() {
+            // Rola a página para a posição 0 (topo)
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' // Faz a rolagem ser suave
+            });
+        });
     </script>
 
 </body>
