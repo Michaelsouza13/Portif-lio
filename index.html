@@ -3,85 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio de Projetos</title>
+    <title>Meu Portfólio de Projetos | Dark Modern</title>
     
+    <!-- Importando a Fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
     <style>
+        /* =========================================
+           1. VARIÁVEIS DE DESIGN (Paleta de Cores)
+           ========================================= */
+        :root {
+            --bg-color: #121212;       /* Fundo profundo */
+            --surface-color: #1E1E1E;   /* Fundo dos cartões */
+            --border-color: #333333;    /* Linhas sutis */
+            --text-primary: #E0E0E0;    /* Texto principal (quase branco) */
+            --text-secondary: #A0A0A0;  /* Texto de descrição (cinza) */
+            --accent-color: #00BCD4;    /* Ciano vibrante (Modernidade) */
+            
+            --font-main: 'Inter', sans-serif;
+            --transition-smooth: all 0.3s ease;
+        }
+
+        /* =========================================
+           2. RESET E ESTILOS GERAIS (Elegância)
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
-            padding: 20px;
-            max-width: 800px;
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        /* Container centralizado para visual atemporal */
+        .container {
+            max-width: 900px;
             margin: 0 auto;
         }
-        h1, h2 {
-            color: #333366;
+
+        /* =========================================
+           3. CABEÇALHO E TÍTULOS
+           ========================================= */
+        header {
+            margin-bottom: 60px;
+            text-align: center;
         }
-        /* Estilo para os "cartões" de projeto */
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px; /* Toque moderno */
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            margin-top: 40px;
+            border-left: 4px solid var(--accent-color); /* Detalhe elegante */
+            padding-left: 15px;
+        }
+
+        /* =========================================
+           4. GRID E CARTÕES DE PROJETO (Atemporal)
+           ========================================= */
+        /* Usamos Grid para organizar os cartões de forma automática e responsiva */
+        .grid-projetos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
         .cartao-projeto {
-            background-color: white;
-            border: 1px solid #ddd;
-            padding: 15px;
-            margin-bottom: 15px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 25px;
             border-radius: 8px;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Garante que todos tenham a mesma altura */
         }
-        .cartao-projeto a {
-            color: #0066cc;
+
+        /* Efeito de Hover (Elegância e Interatividade) */
+        .cartao-projeto:hover {
+            transform: translateY(-5px); /* Sobe de leve */
+            border-color: var(--accent-color); /* Borda acende */
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.1); /* Brilho sutil ciano */
+        }
+
+        .cartao-projeto h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .cartao-projeto p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1; /* Empurra o link para o final */
+        }
+
+        /* Estilo do Link (Onde usamos a cor de destaque) */
+        .link-projeto {
+            color: var(--accent-color);
             text-decoration: none;
-            font-weight: bold;
-            font-size: 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--transition-smooth);
         }
+
+        .link-projeto:hover {
+            opacity: 0.8;
+        }
+
+        /* Setinha após o link usando CSS pseudo-element */
+        .link-projeto::after {
+            content: ' →';
+            transition: var(--transition-smooth);
+        }
+
+        .link-projeto:hover::after {
+            margin-left: 5px; /* Setinha move pro lado no hover */
+        }
+
+        /* Badge para repositórios públicos (detalhe extra moderno) */
+        .repo-lang {
+            display: inline-block;
+            background-color: rgba(224, 224, 224, 0.1);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Mensagem de carregamento */
+        #loading-msg {
+            color: var(--text-secondary);
+            grid-column: 1 / -1; /* Ocupa toda a largura do grid */
+            text-align: center;
+            padding: 20px;
+        }
+
     </style>
 </head>
 <body>
 
-    <h1>Meu Portfólio de Programação 💻</h1>
-    <p>Bem-vindo! Aqui estão os projetos em que venho trabalhando.</p>
+    <div class="container">
+        <header>
+            <h1>Meu Portfólio 💻</h1>
+            <p>Desenvolvedor focado em soluções modernas e código limpo.</p>
+        </header>
 
-    <h2>Projetos em Destaque (Privados)</h2>
-    <div class="cartao-projeto">
-        <h3>Sistema de Gestão (Exemplo Privado)</h3>
-        <p>Este é um projeto privado onde desenvolvi um sistema de gestão usando HTML, CSS e Banco de Dados. O código é fechado, mas o aprendizado foi enorme!</p>
+        <!-- SEÇÃO MANUAL PARA PROJETOS PRIVADOS -->
+        <h2>Projetos de Destaque</h2>
+        <div class="grid-projetos">
+            
+            <div class="cartao-projeto">
+                <h3>Sistema de Gestão ERP</h3>
+                <p>Plataforma robusta para controle de inventário e fluxo de caixa. Desenvolvida com arquitetura de microserviços.</p>
+                <!-- Usamos a classe .link-projeto para estilizar -->
+                <span class="link-projeto">Projeto Privado</span>
+            </div>
+
+            <div class="cartao-projeto">
+                <h3>API de E-commerce</h3>
+                <p>Backend performático construído em Node.js e banco NoSQL, lidando com milhares de requisições simultâneas.</p>
+                <span class="link-projeto">Projeto Privado</span>
+            </div>
+
+        </div>
+
+        <!-- SEÇÃO AUTOMÁTICA PARA PROJETOS PÚBLICOS -->
+        <h2>Repositórios no GitHub</h2>
+        <!-- Aqui aplicamos a classe de grid -->
+        <div id="lista-repositorios" class="grid-projetos">
+            <p id="loading-msg">Buscando projetos no GitHub...</p>
+        </div>
+
     </div>
 
-    <h2>Meus Repositórios Públicos do GitHub</h2>
-    <div id="lista-repositorios">
-        <p>Buscando projetos no GitHub...</p>
-    </div>
-
+    <!-- SCRIPT PARA PUXAR OS DADOS (JavaScript) -->
     <script>
-        // 1. Define qual usuário vamos buscar (MUDE PARA O SEU USUÁRIO)
-        const usuarioGitHub = 'Michaelsouza13'; 
+        // === MUDE PARA O SEU USUÁRIO AQUI ===
+        const usuarioGitHub = 'SEU_USUARIO_AQUI'; 
         
-        // 2. Define o endereço da API do GitHub
-        const urlAPI = `https://api.github.com/users/${usuarioGitHub}/repos`;
+        const urlAPI = `https://api.github.com/users/${usuarioGitHub}/repos?sort=updated`; // Adicionei ordenação por atualização
 
-        // 3. Pede os dados para o GitHub
         fetch(urlAPI)
-            .then(resposta => resposta.json()) // Transforma a resposta em um formato legível (JSON)
+            .then(resposta => resposta.json())
             .then(dados => {
-                // 4. Encontra a área onde vamos colocar os projetos
                 const areaProjetos = document.getElementById('lista-repositorios');
-                areaProjetos.innerHTML = ''; // Limpa a mensagem de "Buscando..."
+                areaProjetos.innerHTML = ''; // Limpa a mensagem de carregamento
 
-                // 5. Passa por cada projeto recebido e cria um cartãozinho visual
-                dados.forEach(projeto => {
+                // Filtra para não mostrar o repositório do próprio portfólio (opcional)
+                const reposFiltrados = dados.filter(repo => repo.name !== 'meu-primeiro-site' && !repo.fork);
+
+                reposFiltrados.forEach(projeto => {
                     const cartao = document.createElement('div');
-                    cartao.className = 'cartao-projeto';
+                    cartao.className = 'cartao-projeto'; // Mesma classe do HTML manual
                     
-                    // Preenche o cartão com o link, nome e descrição do projeto
+                    // Tratamento para quando não há descrição
+                    const descricao = projeto.description || 'Explorando novas tecnologias e conceitos de programação.';
+                    
+                    // Pegando a linguagem principal (se houver)
+                    const linguagem = projeto.language ? `<span class="repo-lang">${projeto.language}</span>` : '';
+
                     cartao.innerHTML = `
-                        <a href="${projeto.html_url}" target="_blank">${projeto.name}</a>
-                        <p>${projeto.description || 'Este projeto ainda não tem descrição.'}</p>
+                        <h3>${projeto.name}</h3>
+                        <p>${descricao}</p>
+                        <a href="${projeto.html_url}" target="_blank" class="link-projeto">Ver Código</a>
+                        ${linguagem}
                     `;
                     
-                    // Adiciona o cartão na página
                     areaProjetos.appendChild(cartao);
                 });
             })
             .catch(erro => {
-                // Se algo der errado, mostra uma mensagem de erro
-                document.getElementById('lista-repositorios').innerHTML = '<p>Erro ao carregar os projetos públicos.</p>';
+                console.error(erro);
+                document.getElementById('lista-repositorios').innerHTML = '<p id="loading-msg">Erro ao carregar os projetos públicos.</p>';
             });
     </script>
 
