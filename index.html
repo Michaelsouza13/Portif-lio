@@ -3,31 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio de Projetos | Dark Modern</title>
+    <title>Caixa de Curiosidades | Michael</title>
     
     <!-- Importando a Fonte Inter do Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Importando os Ícones do Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         /* =========================================
-           1. VARIÁVEIS DE DESIGN (Paleta de Cores)
+           1. VARIÁVEIS DE DESIGN
            ========================================= */
         :root {
-            --bg-color: #121212;       /* Fundo profundo */
-            --surface-color: #1E1E1E;   /* Fundo dos cartões */
-            --border-color: #333333;    /* Linhas sutis */
-            --text-primary: #E0E0E0;    /* Texto principal (quase branco) */
-            --text-secondary: #A0A0A0;  /* Texto de descrição (cinza) */
-            --accent-color: #00BCD4;    /* Ciano vibrante (Modernidade) */
-            
+            --bg-color: #121212;
+            --surface-color: #1E1E1E;
+            --border-color: #333333;
+            --text-primary: #E0E0E0;
+            --text-secondary: #A0A0A0;
+            --accent-color: #00BCD4;
             --font-main: 'Inter', sans-serif;
             --transition-smooth: all 0.3s ease;
         }
 
         /* =========================================
-           2. RESET E ESTILOS GERAIS (Elegância)
+           2. RESET E ESTILOS GERAIS
            ========================================= */
         * {
             margin: 0;
@@ -43,14 +45,13 @@
             padding: 40px 20px;
         }
 
-        /* Container centralizado para visual atemporal */
         .container {
             max-width: 900px;
             margin: 0 auto;
         }
 
         /* =========================================
-           3. CABEÇALHO E TÍTULOS
+           3. CABEÇALHO, TÍTULOS E REDES SOCIAIS
            ========================================= */
         header {
             margin-bottom: 60px;
@@ -60,15 +61,34 @@
         h1 {
             font-size: 2.5rem;
             font-weight: 700;
-            letter-spacing: -1px; /* Toque moderno */
-            margin-bottom: 10px;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
         }
 
-        header p {
+        .apresentacao {
             color: var(--text-secondary);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 25px auto;
+            font-style: italic;
+        }
+
+        .redes-sociais {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .redes-sociais a {
+            color: var(--text-secondary);
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .redes-sociais a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
         }
 
         h2 {
@@ -76,14 +96,13 @@
             font-weight: 600;
             margin-bottom: 25px;
             margin-top: 40px;
-            border-left: 4px solid var(--accent-color); /* Detalhe elegante */
+            border-left: 4px solid var(--accent-color);
             padding-left: 15px;
         }
 
         /* =========================================
-           4. GRID E CARTÕES DE PROJETO (Atemporal)
+           4. GRID E CARTÕES DE PROJETO
            ========================================= */
-        /* Usamos Grid para organizar os cartões de forma automática e responsiva */
         .grid-projetos {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -98,14 +117,13 @@
             transition: var(--transition-smooth);
             display: flex;
             flex-direction: column;
-            height: 100%; /* Garante que todos tenham a mesma altura */
+            height: 100%;
         }
 
-        /* Efeito de Hover (Elegância e Interatividade) */
         .cartao-projeto:hover {
-            transform: translateY(-5px); /* Sobe de leve */
-            border-color: var(--accent-color); /* Borda acende */
-            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.1); /* Brilho sutil ciano */
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.1);
         }
 
         .cartao-projeto h3 {
@@ -119,10 +137,9 @@
             color: var(--text-secondary);
             font-size: 0.95rem;
             margin-bottom: 20px;
-            flex-grow: 1; /* Empurra o link para o final */
+            flex-grow: 1;
         }
 
-        /* Estilo do Link (Onde usamos a cor de destaque) */
         .link-projeto {
             color: var(--accent-color);
             text-decoration: none;
@@ -139,17 +156,15 @@
             opacity: 0.8;
         }
 
-        /* Setinha após o link usando CSS pseudo-element */
         .link-projeto::after {
             content: ' →';
             transition: var(--transition-smooth);
         }
 
         .link-projeto:hover::after {
-            margin-left: 5px; /* Setinha move pro lado no hover */
+            margin-left: 5px;
         }
 
-        /* Badge para repositórios públicos (detalhe extra moderno) */
         .repo-lang {
             display: inline-block;
             background-color: rgba(224, 224, 224, 0.1);
@@ -161,76 +176,70 @@
             font-weight: 600;
         }
 
-        /* Mensagem de carregamento */
         #loading-msg {
             color: var(--text-secondary);
-            grid-column: 1 / -1; /* Ocupa toda a largura do grid */
+            grid-column: 1 / -1;
             text-align: center;
             padding: 20px;
         }
-
     </style>
 </head>
 <body>
 
     <div class="container">
+        <!-- CABEÇALHO ATUALIZADO -->
         <header>
-            <h1>Meu Portfólio 💻</h1>
-            <p>Desenvolvedor focado em soluções modernas e código limpo.</p>
+            <h1>Michael 💻</h1>
+            <p class="apresentacao">"Olá, sou o Michael. Movido pela curiosidade, criei este espaço para compartilhar minhas descobertas. Bem-vindo à minha caixa de curiosidades!"</p>
+            
+            <div class="redes-sociais">
+                <!-- Links inseridos com correção de digitação -->
+                <a href="https://www.instagram.com/maikel_slz?igsh=azJoaTF1dnpoMXA1" target="_blank" title="Meu Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/michael-santos-422a94205?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" title="Meu LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
         </header>
 
         <!-- SEÇÃO MANUAL PARA PROJETOS PRIVADOS -->
         <h2>Projetos de Destaque</h2>
         <div class="grid-projetos">
-            
             <div class="cartao-projeto">
                 <h3>Sistema de Gestão ERP</h3>
                 <p>Plataforma robusta para controle de inventário e fluxo de caixa. Desenvolvida com arquitetura de microserviços.</p>
-                <!-- Usamos a classe .link-projeto para estilizar -->
                 <span class="link-projeto">Projeto Privado</span>
             </div>
-
             <div class="cartao-projeto">
                 <h3>API de E-commerce</h3>
                 <p>Backend performático construído em Node.js e banco NoSQL, lidando com milhares de requisições simultâneas.</p>
                 <span class="link-projeto">Projeto Privado</span>
             </div>
-
         </div>
 
         <!-- SEÇÃO AUTOMÁTICA PARA PROJETOS PÚBLICOS -->
         <h2>Repositórios no GitHub</h2>
-        <!-- Aqui aplicamos a classe de grid -->
         <div id="lista-repositorios" class="grid-projetos">
             <p id="loading-msg">Buscando projetos no GitHub...</p>
         </div>
-
     </div>
 
     <!-- SCRIPT PARA PUXAR OS DADOS (JavaScript) -->
     <script>
-        // === MUDE PARA O SEU USUÁRIO AQUI ===
+        // === USUÁRIO GITHUB INSERIDO AUTOMATICAMENTE ===
         const usuarioGitHub = 'Michaelsouza13'; 
-        
-        const urlAPI = `https://api.github.com/users/${usuarioGitHub}/repos?sort=updated`; // Adicionei ordenação por atualização
+        const urlAPI = `https://api.github.com/users/${usuarioGitHub}/repos?sort=updated`;
 
         fetch(urlAPI)
             .then(resposta => resposta.json())
             .then(dados => {
                 const areaProjetos = document.getElementById('lista-repositorios');
-                areaProjetos.innerHTML = ''; // Limpa a mensagem de carregamento
+                areaProjetos.innerHTML = ''; 
 
-                // Filtra para não mostrar o repositório do próprio portfólio (opcional)
                 const reposFiltrados = dados.filter(repo => repo.name !== 'meu-primeiro-site' && !repo.fork);
 
                 reposFiltrados.forEach(projeto => {
                     const cartao = document.createElement('div');
-                    cartao.className = 'cartao-projeto'; // Mesma classe do HTML manual
+                    cartao.className = 'cartao-projeto';
                     
-                    // Tratamento para quando não há descrição
                     const descricao = projeto.description || 'Explorando novas tecnologias e conceitos de programação.';
-                    
-                    // Pegando a linguagem principal (se houver)
                     const linguagem = projeto.language ? `<span class="repo-lang">${projeto.language}</span>` : '';
 
                     cartao.innerHTML = `
